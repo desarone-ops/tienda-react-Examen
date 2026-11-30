@@ -17,42 +17,48 @@ class ProductList extends Component {
           nombre: 'Laptop Lenovo IdeaPad',
           precio: 750000,
           stock: 4,
-          imagen: 'https://unsplash.com'
+          imagen:
+            'https://unsplash.com'
         },
         {
           id: 2,
           nombre: 'Samsung Galaxy S24',
           precio: 950000,
           stock: 3,
-          imagen: 'https://unsplash.com'
+          imagen:
+            'https://unsplash.com'
         },
         {
           id: 3,
           nombre: 'Audífonos Sony WH-1000XM5',
           precio: 250000,
           stock: 6,
-          imagen: 'https://unsplash.com'
+          imagen:
+            'https://unsplash.com'
         },
         {
           id: 4,
           nombre: 'Teclado Mecánico Logitech',
           precio: 120000,
           stock: 5,
-          imagen: 'https://unsplash.com'
+          imagen:
+            'https://unsplash.com'
         },
         {
           id: 5,
           nombre: 'Monitor Dell 24"',
           precio: 280000,
           stock: 2,
-          imagen: 'https://unsplash.com'
+          imagen:
+            'https://unsplash.com'
         },
         {
           id: 6,
           nombre: 'Mouse Gamer Logitech',
           precio: 45000,
           stock: 8,
-          imagen: 'https://unsplash.com'
+          imagen:
+            'https://unsplash.com'
         }
       ],
       carrito: []
