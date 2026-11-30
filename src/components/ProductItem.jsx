@@ -1,14 +1,17 @@
 // Componente Hijo
-// Recibe la información del producto mediante props
-// y renderiza cada elemento del catálogo
+// Recibe la información del producto (incluyendo su stock actual) mediante props
+// y renderiza cada tarjeta del catálogo
 
 function ProductItem({ producto, agregarProducto }) {
+
+  // Verifica si el producto se quedó sin unidades disponibles
+  const sinStock = producto.stock <= 0;
 
   return (
 
     <div className="col-md-4 mb-4">
 
-      <div className="card h-100 shadow-sm">
+      <div className="card h-100 shadow-sm border-0">
 
         {/* Imagen del producto */}
         <img
@@ -17,36 +20,39 @@ function ProductItem({ producto, agregarProducto }) {
           alt={producto.nombre}
           style={{
             height: '220px',
-            objectFit: 'cover'
+            objectFit: 'cover',
+            opacity: sinStock ? 0.6 : 1
           }}
         />
 
-        <div className="card-body">
+        <div className="card-body bg-white d-flex flex-column justify-content-between">
 
-          {/* Nombre del producto */}
-          <h5 className="card-title">
-            {producto.nombre}
-          </h5>
+          <div>
+            {/* Nombre del producto */}
+            <h5 className="card-title fw-bold">
+              {producto.nombre}
+            </h5>
 
-          {/* Precio del producto */}
-          <p className="card-text">
+            {/* Precio y Stock disponible */}
+            <div className="d-flex justify-content-between align-items-center mb-3">
+              <p className="card-text mb-0">
+                Precio: <strong className="text-primary">${producto.precio.toLocaleString()}</strong>
+              </p>
 
-            Precio:
-
-            <strong>
-              {' '}
-              ${producto.precio.toLocaleString()}
-            </strong>
-
-          </p>
+              <span className={`badge ${sinStock ? 'bg-secondary' : 'bg-primary-subtle text-primary'}`}>
+                {sinStock ? 'Agotado' : `Stock: ${producto.stock}`}
+              </span>
+            </div>
+          </div>
 
           {/* Comunicación Hijo → Padre mediante callback */}
-          {/* Al hacer clic se envía el producto seleccionado */}
+          {/* Se deshabilita automáticamente si el stock llega a 0 */}
           <button
-            className="btn btn-primary w-100"
+            className={`btn w-100 fw-semibold ${sinStock ? 'btn-secondary' : 'btn-primary'}`}
+            disabled={sinStock}
             onClick={() => agregarProducto(producto)}
           >
-            Agregar al carrito
+            {sinStock ? 'Sin Stock' : '🛒 Agregar al carrito'}
           </button>
 
         </div>

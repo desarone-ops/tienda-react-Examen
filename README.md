@@ -5,9 +5,8 @@ Aplicación web y móvil de comercio electrónico desarrollada con **React 19 + 
 ---
 
 ## 🌐 Enlaces de Entrega
-* **Página Web Desplegada (Netlify):** [https://netlify.app](https://netlify.app)
+* **Página Web Desplegada (Netlify):** https://tienda-react-store.netlify.app/
 * **Repositorio GitHub:** https://github.com/desarone-ops/tienda-react-Examen
-* **Video de Presentación Grupal:** [https://youtu.be](https://youtu.be)
 
 ---
 
