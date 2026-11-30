@@ -61,8 +61,9 @@ function App() {
 
 </nav>
 
-      {/* Catálogo de productos */}
-      <ProductList />
+          {/* Catálogo de productos (recibe el usuario autenticado) */}
+      <ProductList usuario={usuarioNavbar} />
+
 
      
 

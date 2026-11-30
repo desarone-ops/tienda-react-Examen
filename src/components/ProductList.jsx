@@ -17,42 +17,42 @@ class ProductList extends Component {
           nombre: 'Laptop Lenovo IdeaPad',
           precio: 750000,
           stock: 4,
-          imagen: 'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500'
+          imagen: 'https://unsplash.com'
         },
         {
           id: 2,
           nombre: 'Samsung Galaxy S24',
           precio: 950000,
           stock: 3,
-          imagen: 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500'
+          imagen: 'https://unsplash.com'
         },
         {
           id: 3,
           nombre: 'Audífonos Sony WH-1000XM5',
           precio: 250000,
           stock: 6,
-          imagen: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500'
+          imagen: 'https://unsplash.com'
         },
         {
           id: 4,
           nombre: 'Teclado Mecánico Logitech',
           precio: 120000,
           stock: 5,
-          imagen: 'https://images.unsplash.com/photo-1511467687858-23d96c32e4ae?w=500'
+          imagen: 'https://unsplash.com'
         },
         {
           id: 5,
           nombre: 'Monitor Dell 24"',
           precio: 280000,
           stock: 2,
-          imagen: 'https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=500'
+          imagen: 'https://unsplash.com'
         },
         {
           id: 6,
           nombre: 'Mouse Gamer Logitech',
           precio: 45000,
           stock: 8,
-          imagen: 'https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=500'
+          imagen: 'https://unsplash.com'
         }
       ],
       carrito: []
@@ -106,15 +106,21 @@ class ProductList extends Component {
 
   };
 
-  // Confirma la compra, mantiene el stock descontado y vacía el carrito
+  // Confirma la compra solo si el usuario está autenticado
   realizarPedido = () => {
 
     if (this.state.carrito.length === 0) return;
 
+    // Validación de sesión activa recibida por props desde App.js
+    if (!this.props.usuario) {
+      alert('⚠️ Debes registrarte o iniciar sesión en el Portal de Clientes para realizar tu pedido.');
+      return;
+    }
+
     const totalCompra = this.calcularTotal();
 
     alert(
-      `✅ ¡Pedido realizado con éxito!\nTotal pagado: $${totalCompra.toLocaleString()}\nGracias por comprar en Israel Store.`
+      `✅ ¡Pedido realizado con éxito!\nCliente: ${this.props.usuario}\nTotal pagado: $${totalCompra.toLocaleString()}\nGracias por comprar en Israel Store.`
     );
 
     // Vacía el carrito conservando el nuevo stock descontado
@@ -132,6 +138,7 @@ class ProductList extends Component {
   render() {
 
     const { productos, carrito } = this.state;
+    const { usuario } = this.props;
 
     return (
 
@@ -195,13 +202,25 @@ class ProductList extends Component {
                   ))}
                 </ul>
 
-                {/* Botón para confirmar y realizar el pedido */}
-                <div className="d-flex justify-content-end">
+                {/* Botón para confirmar y realizar el pedido (cambia según si está logueado) */}
+                <div className="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                  {!usuario ? (
+                    <small className="text-danger fw-semibold">
+                      🔒 Inicia sesión o regístrate abajo para finalizar la compra.
+                    </small>
+                  ) : (
+                    <small className="text-success fw-semibold">
+                      ✅ Comprando como: {usuario}
+                    </small>
+                  )}
+
                   <button
-                    className="btn btn-primary fw-semibold px-4"
+                    className={`btn fw-semibold px-4 ${usuario ? 'btn-primary' : 'btn-outline-secondary'}`}
                     onClick={this.realizarPedido}
                   >
-                    ✅ Realizar Pedido (${this.calcularTotal().toLocaleString()})
+                    {usuario
+                      ? `✅ Realizar Pedido ($${this.calcularTotal().toLocaleString()})`
+                      : '🔒 Inicia sesión para comprar'}
                   </button>
                 </div>
               </>
