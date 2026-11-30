@@ -9,6 +9,9 @@ class ProductList extends Component {
 
     super(props);
 
+    // Base URL para evitar recortes en los enlaces de imágenes
+    const baseImg = 'https://unsplash.com';
+
     // State utilizado para almacenar los productos (con su stock) y el carrito
     this.state = {
       productos: [
@@ -17,48 +20,42 @@ class ProductList extends Component {
           nombre: 'Laptop Lenovo IdeaPad',
           precio: 750000,
           stock: 4,
-          imagen:
-            'https://unsplash.com'
+          imagen: `${baseImg}photo-1496181133206-80ce9b88a853?w=500`
         },
         {
           id: 2,
           nombre: 'Samsung Galaxy S24',
           precio: 950000,
           stock: 3,
-          imagen:
-            'https://unsplash.com'
+          imagen: `${baseImg}photo-1511707171634-5f897ff02aa9?w=500`
         },
         {
           id: 3,
           nombre: 'Audífonos Sony WH-1000XM5',
           precio: 250000,
           stock: 6,
-          imagen:
-            'https://unsplash.com'
+          imagen: `${baseImg}photo-1505740420928-5e560c06d30e?w=500`
         },
         {
           id: 4,
           nombre: 'Teclado Mecánico Logitech',
           precio: 120000,
           stock: 5,
-          imagen:
-            'https://unsplash.com'
+          imagen: `${baseImg}photo-1511467687858-23d96c32e4ae?w=500`
         },
         {
           id: 5,
           nombre: 'Monitor Dell 24"',
           precio: 280000,
           stock: 2,
-          imagen:
-            'https://unsplash.com'
+          imagen: `${baseImg}photo-1527443224154-c4a3942d3acf?w=500`
         },
         {
           id: 6,
           nombre: 'Mouse Gamer Logitech',
           precio: 45000,
           stock: 8,
-          imagen:
-            'https://unsplash.com'
+          imagen: `${baseImg}photo-1527864550417-7fd91fc51a46?w=500`
         }
       ],
       carrito: []
