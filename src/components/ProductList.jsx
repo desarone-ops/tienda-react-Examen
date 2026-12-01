@@ -10,7 +10,7 @@ class ProductList extends Component {
     super(props);
 
     // Base URL para evitar recortes en los enlaces de imágenes
-    const baseImg = 'https://unsplash.com';
+    const baseImg = 'https://images.unsplash.com/';
 
     // State utilizado para almacenar los productos (con su stock) y el carrito
     this.state = {
