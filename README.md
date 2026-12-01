@@ -79,7 +79,14 @@ Aplicación web y móvil de comercio electrónico desarrollada con **React 19 + 
 3. Compilar release: `cordova build android --release`
 4. Alinear con `zipalign` y firmar digitalmente con `apksigner` utilizando keystore privado.
 
+
+# 1. Crea la llave en la raíz de IsraelStoreApp (para que Gradle nunca la borre)
+keytool -genkey -v -keystore /Users/isriverosl/Desktop/IsraelRiveros/Proyectos/IsraelStoreApp/israelstore.keystore -alias israelkey -keyalg RSA -keysize 2048 -validity 10000
+
+# 2. Firma el APK apuntando a esa ubicación segura
+/Users/isriverosl/Library/Android/sdk/build-tools/*/apksigner sign --ks /Users/isriverosl/Desktop/IsraelRiveros/Proyectos/IsraelStoreApp/israelstore.keystore --out IsraelStore-Firmado.apk app-aligned.apk
+
 ---
 
 ## 👨‍💻 Autores
-* **Israel** y equipo — Desarrollo Web y Móvil
+* **Israel_Riveros_Luna**  — Examen Programacion de componentes
